@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>M&amp;L — distribuidora de bebidas, kiosco y fiambrería (modelo 3D)</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/plan2d.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/src/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app" data-variant="proposal" data-mode="orbit">
+    <canvas id="view" aria-label="Vista 3D del local"></canvas>
+
+    <!-- Comparador antes / después -->
+    <div id="compare" hidden>
+      <div class="compare-line" id="compare-line">
+        <button class="compare-handle" id="compare-handle" aria-label="Arrastrar para comparar"><span></span></button>
+        <span class="compare-tag left">Hoy</span>
+        <span class="compare-tag right">Propuesta</span>
+      </div>
+    </div>
+
+    <!-- Marca -->
+    <header class="brand">
+      <label class="brand-name">
+        <span class="sr-only">Nombre del negocio (se ve en el cartel)</span>
+        <input id="biz-name" type="text" value="M&amp;L" maxlength="28" spellcheck="false" autocomplete="off">
+      </label>
+      <p class="brand-sub" id="brand-sub">San Vicente, Córdoba</p>
+      <p class="brand-hint">Escribí el nombre y se actualiza el cartel del frente.</p>
+    </header>
+
+    <!-- Controles principales -->
+    <div class="top-controls">
+      <div class="seg" role="radiogroup" aria-label="Qué ver">
+        <button role="radio" data-variant="existing" aria-checked="false">Hoy</button>
+        <button role="radio" data-variant="proposal" aria-checked="true">Propuesta</button>
+      </div>
+      <button class="chip" id="btn-compare" aria-pressed="false" title="Deslizá para comparar hoy y la propuesta desde el mismo punto">Comparar</button>
+      <div class="sun" title="Hora del día (sol real de Córdoba para la fecha)">
+        <span class="sun-ico" aria-hidden="true"></span>
+        <input id="hour" type="range" min="6" max="23.5" step="0.25" value="18.5" aria-label="Hora del día">
+        <output id="hour-out">18:30</output>
+      </div>
+    </div>
+
+    <!-- Modos de cámara -->
+    <nav class="modes" aria-label="Cómo mirar">
+      <button data-mode="orbit" class="on">Girar</button>
+      <button data-mode="walk">Caminar</button>
+      <button data-mode="plan">Planta</button>
+      <button data-mode="cams" title="Cómo se verían las cámaras de seguridad">Cámaras</button>
+      <button data-mode="photo" class="photo-btn" title="Render fotorrealista por trazado de rayos: dejá la cámara quieta y la imagen se refina sola">Foto real</button>
+      <span class="modes-sep" aria-hidden="true"></span>
+      <button id="btn-cut" aria-pressed="false" title="Sacar techos para ver adentro desde arriba">Sin techo</button>
+      <button id="btn-stage2" aria-pressed="true" title="Etapa 2: pileta con cascada, dúplex del fondo y departamento arriba del negocio">Pileta y deptos</button>
+      <label class="views-pick"><span class="sr-only">Ir a una vista</span>
+        <select id="views"><option value="">Ir a…</option></select>
+      </label>
+    </nav>
+
+    <!-- Recorrido: guirnalda de lamparitas -->
+    <section class="tour" aria-label="Recorrido">
+      <button class="tour-play" id="tour-play" aria-label="Reproducir recorrido"><span class="ico-play"></span></button>
+      <div class="tour-track" id="tour-track">
+        <svg class="tour-cable" id="tour-cable" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="tour-bulbs" id="tour-bulbs"></div>
+        <div class="tour-progress" id="tour-progress"></div>
+      </div>
+      <p class="tour-caption" id="tour-caption" aria-live="polite"></p>
+    </section>
+
+    <!-- Panel lateral -->
+    <aside class="drawer" id="drawer" aria-label="Planos e ideas">
+      <button class="drawer-toggle" id="drawer-toggle" aria-expanded="true" aria-controls="drawer-body" title="Mostrar u ocultar el panel">
+        <span></span>
+      </button>
+      <div class="drawer-body" id="drawer-body">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="planos">Planos</button>
+          <button role="tab" aria-selected="false" data-tab="ideas">Ideas</button>
+          <button role="tab" aria-selected="false" data-tab="exportar">Exportar</button>
+        </div>
+
+        <div class="tab" data-tab="planos">
+          <div class="plan-modes seg small" role="radiogroup" aria-label="Plano">
+            <button role="radio" data-plan="block" aria-checked="false">La cuadra</button>
+            <button role="radio" data-plan="existing" aria-checked="false">Hoy</button>
+            <button role="radio" data-plan="proposal" aria-checked="true">Propuesta</button>
+          </div>
+          <div id="plan" class="plan-host"></div>
+          <p class="note">Tocá una zona o un mueble para ir a verlo en 3D.</p>
+        </div>
+
+        <div class="tab" data-tab="fotos" hidden>
+          
+          <div class="photo-grid" id="photo-grid"></div>
+        </div>
+
+        <div class="tab" data-tab="ideas" hidden>
+          <ol class="ideas" id="ideas"></ol>
+        </div>
+
+        <div class="tab" data-tab="exportar" hidden>
+          <div class="export">
+            <h3>Video del recorrido</h3>
+            <p>Graba el recorrido completo en 1920×1080 a 30 cuadros por segundo con la placa de video de tu PC. Queda en la carpeta <code>video</code> del proyecto.</p>
+            <button class="btn primary" id="btn-record">Grabar video</button>
+            <div class="rec-progress" id="rec-progress" hidden>
+              <div class="bar"><span id="rec-bar"></span></div>
+              <p id="rec-text">Preparando…</p>
+              <button class="btn ghost" id="btn-rec-cancel">Cancelar</button>
+            </div>
+            <h3>Imágenes</h3>
+            <p>Guarda lo que estás viendo en 4K (3840×2160) en la carpeta <code>renders</code>.</p>
+            <div class="btn-row">
+              <button class="btn" id="btn-still">Guardar esta vista</button>
+              <button class="btn" id="btn-stills-all">Guardar las 12 vistas clave</button>
+            </div>
+            <h3>Foto real</h3>
+            <p>Render por trazado de rayos de la vista actual en 1920×1080: luz rebotada, sombras suaves y reflejos reales. Tarda alrededor de un minuto.</p>
+            <div class="btn-row">
+              <button class="btn primary" id="btn-photo-real">Guardar foto real</button>
+            </div>
+            <h3>Planos</h3>
+            <div class="btn-row">
+              <button class="btn" id="btn-svg">Descargar plano (SVG)</button>
+            </div>
+            <h3>Calidad</h3>
+            <div class="seg small" role="radiogroup" aria-label="Calidad de imagen">
+              <button role="radio" data-quality="high" aria-checked="true">Alta</button>
+              <button role="radio" data-quality="medium" aria-checked="false">Media</button>
+              <button role="radio" data-quality="low" aria-checked="false">Liviana</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="pt-badge" id="pt-badge" hidden><span class="dot"></span><span id="pt-text">Render real</span></div>
+    <div class="cctv" id="cctv" hidden></div>
+
+    <!-- Ayuda de caminar -->
+    <div class="walk-help" id="walk-help" hidden>
+      <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> para caminar, el mouse para mirar, <kbd>Shift</kbd> para ir más rápido.</p>
+      <p>Hacé clic en la vista para empezar. <kbd>Esc</kbd> para soltar el mouse.</p>
+    </div>
+
+    <!-- Visor de fotos -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto del relevamiento">
+      <figure>
+        <img id="lb-img" alt="">
+        <figcaption>
+          <span id="lb-cap"></span>
+          <span class="lb-actions">
+            <button class="btn" id="lb-prev" aria-label="Foto anterior">Anterior</button>
+            <button class="btn" id="lb-next" aria-label="Foto siguiente">Siguiente</button>
+            <button class="btn primary" id="lb-go">Ver este lugar en 3D</button>
+            <button class="btn ghost" id="lb-close">Cerrar</button>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Carga -->
+    <div class="loader" id="loader">
+      <div class="loader-bulb" aria-hidden="true">
+        <svg viewBox="0 0 120 200" width="96" height="160">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="58%" r="50%">
+              <stop offset="0%" stop-color="#ffd27a" stop-opacity="1"/>
+              <stop offset="60%" stop-color="#f5a524" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#f5a524" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <line x1="60" y1="0" x2="60" y2="38" stroke="#3a3a3e" stroke-width="3"/>
+          <rect x="48" y="38" width="24" height="26" rx="3" fill="#2a2a2e"/>
+          <circle class="glow" cx="60" cy="118" r="58" fill="url(#glow)"/>
+          <path d="M44 64 h32 c0 18 22 30 22 56 a38 38 0 0 1 -76 0 c0 -26 22 -38 22 -56z" fill="rgba(255,236,200,.08)" stroke="rgba(255,236,200,.35)" stroke-width="1.5"/>
+          <path class="filament" d="M52 70 v34 q8 14 16 0 v-34 M52 104 q-2 8 4 10 q4 2 8 -2 q6 -4 4 -8" fill="none" stroke="#ffc46b" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <p class="loader-title">Armando el local</p>
+      <p class="loader-step" id="loader-step">Cargando motor 3D…</p>
+      <div class="loader-bar"><span id="loader-bar"></span></div>
+      <p class="loader-error" id="loader-error" hidden></p>
+    </div>
+  </div>
+
+  <script>window.ML_PUBLIC = true;</script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

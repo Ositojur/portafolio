@@ -1,0 +1,85 @@
+{
+ "materials": {
+  "piso_ceramico": {
+   "file": "assets/tex/piso_ceramico.jpg",
+   "meters": [
+    1.32,
+    1.32
+   ],
+   "source": "IMG_1111",
+   "notes": "4x4 baldosas ceramicas beige 40x40 colocadas en traba (cada fila corrida media pieza). Rectificado por puntos de fuga + homografia, cada baldosa re-muestreada de la foto. Nota: la fotogrametria (altura de camara ~1,5 m) sugiere piezas algo menores (~25-30 cm); si se confirma, usar meters [1.0,1.0] o [1.2,1.2]. -> Se usa 33x33 (medida comun en Argentina) hasta confirmar con cinta."
+  },
+  "calcareo": {
+   "file": "assets/tex/calcareo.jpg",
+   "meters": [
+    0.8,
+    0.8
+   ],
+   "source": "IMG_1105",
+   "notes": "4x4 mosaicos calcareos de 20x20 cm con su dibujo (registrados por correlacion sobre la grilla del patron). Junta recta, sin traba."
+  },
+  "ladrillo_encalado": {
+   "file": "assets/tex/ladrillo_encalado.jpg",
+   "meters": [
+    1.23,
+    1.23
+   ],
+   "source": "IMG_1135",
+   "notes": "Muro de ladrillo comun encalado descascarado del patio; hiladas cada ~8,2 cm (15 hiladas). Rectificado frontal (escala por la puerta ~2,0 m de alto); quilting toroidal respetando las hiladas."
+  },
+  "vereda": {
+   "file": "assets/tex/vereda.jpg",
+   "meters": [
+    1.0,
+    1.02
+   ],
+   "source": "IMG_1081",
+   "notes": "Baldosa gris de vereda de bastones: 5 columnas de 20 cm de ancho x 30 estrias (~3,4 cm). Vista cenital rectificada; costura vertical por corte minimo."
+  },
+  "bloque_hormigon": {
+   "file": "assets/tex/bloque_hormigon.jpg",
+   "meters": [
+    1.6,
+    1.6
+   ],
+   "source": "IMG_1148",
+   "notes": "Muro de bloques de hormigon gris del fondo: 4 bloques (40 cm modulo) x 8 hiladas (20 cm), en traba. Rectificado frontal; cada hilada cortada junta-a-junta y re-ensamblada para repetir sin costura. Algo blando (foto lejana)."
+  },
+  "revoque_cemento": {
+   "file": "assets/tex/revoque_cemento.jpg",
+   "meters": [
+    1.2,
+    1.2
+   ],
+   "source": "IMG_1143",
+   "notes": "Revoque de cemento manchado (muro medianero largo del fondo). Rectificado de toma oblicua, solo la parte cercana; quilting toroidal. Foto algo blanda: textura suave, sirve a escala de muro."
+  },
+  "ladrillo_rojo": {
+   "file": "assets/tex/ladrillo_rojo.jpg",
+   "meters": [
+    0.75,
+    0.75
+   ],
+   "source": "IMG_1148",
+   "notes": "Ladrillo comun rojo a la vista (muro medianero del fondo, franja baja, con restos de cal arriba). 10 hiladas de ~7,5 cm (ladrillo ~25 x 5,5 cm). Rectificado frontal por punto de fuga; recorte directo de la zona nitida con costuras por corte minimo."
+  },
+  "pasto": {
+   "file": "assets/tex/pasto.jpg",
+   "meters": [
+    1.2,
+    1.2
+   ],
+   "source": "IMG_1143",
+   "notes": "Pasto del fondo (vista cenital rectificada del suelo cercano, escala por altura de camara ~1,5 m). Quilting toroidal; se repite sin costuras."
+  },
+  "azulejo_banio": {
+   "file": "assets/tex/azulejo_banio.jpg",
+   "meters": [
+    0.55,
+    0.55
+   ],
+   "source": "IMG_1109",
+   "notes": "Azulejo marron del bano (pared del fondo, foto muy oscura). Color y superficie reales, sin costuras; las juntas casi no se distinguen en la foto, escala aproximada (~0,55 m). Sugerencia: marcar en el shader una grilla tenue de 15x15 cm."
+  }
+ }
+}

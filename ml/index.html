@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M&amp;L — Distribuidora de bebidas, kiosco y fiambrería · Proyecto en 3D</title>
+  <meta name="description" content="Proyecto del local M&amp;L en San Vicente, Córdoba: recorridos en video, imágenes, planos y modelo 3D navegable.">
+  <meta property="og:title" content="M&amp;L — el proyecto en 3D">
+  <meta property="og:description" content="El local, la casa y el fondo: recorridos en video, imágenes, planos y modelo 3D.">
+  <meta property="og:image" content="img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#141416">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chapa: #141416;      /* chapa negra del salón */
+      --chapa-2: #1d1d20;
+      --ladrillo: #9a5236;   /* pared de la fiambrería */
+      --madera: #b07a43;     /* listones y estantes */
+      --luz: #f6b24a;        /* guirnaldas y colgantes */
+      --papel: #efe8dc;      /* texto */
+      --gris: #a49d92;
+      --borde: #34322f;
+      --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --cartel: 'Big Shoulders Display', 'Archivo', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+    body { margin: 0; background: var(--chapa); color: var(--papel); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--luz); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--luz); outline-offset: 3px; border-radius: 4px; }
+    img, video { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+    /* ---------- portada: un cartel de caja de luz, como el del frente del local */
+    .hero { position: relative; min-height: 92svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+    .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,20,22,.15) 0%, rgba(20,20,22,.35) 45%, var(--chapa) 98%); }
+    .hero .wrap { padding-block: 0 56px; }
+    .cartel { display: inline-block; padding: 14px 22px 12px; background: #0d0d0e; border: 2px solid #2b2925; border-radius: 6px; box-shadow: 0 0 0 6px rgba(13,13,14,.6), 0 0 60px rgba(246,178,74,.18); }
+    .cartel b { display: block; font: 900 clamp(64px, 14vw, 132px)/.86 var(--cartel); letter-spacing: .01em; color: #fff4dc; text-shadow: 0 0 18px rgba(246,178,74,.55), 0 0 2px #fff; }
+    .cartel span { display: block; margin-top: 8px; font: 700 clamp(13px, 2.6vw, 17px)/1.2 var(--cartel); letter-spacing: .18em; color: var(--luz); }
+    .hero p.lead { max-width: 34ch; margin: 22px 0 0; font-size: clamp(19px, 2.6vw, 23px); line-height: 1.45; }
+    .hero .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 16px/1 var(--sans); text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+    .btn.luz { background: var(--luz); color: #1b1408; }
+    .btn.luz:hover { background: #ffc566; }
+    .btn.linea { border-color: rgba(239,232,220,.45); color: var(--papel); background: rgba(20,20,22,.35); }
+    .btn.linea:hover { border-color: var(--papel); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    section { padding-block: clamp(56px, 9vw, 104px); }
+    h2 { margin: 0 0 8px; font: 900 clamp(38px, 6.4vw, 64px)/.95 var(--cartel); letter-spacing: .005em; }
+    .bajada { margin: 0 0 32px; color: var(--gris); max-width: 60ch; }
+
+    /* ---------- video principal */
+    .principal video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 10px; }
+    .principal .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; color: var(--gris); font-size: 15px; }
+
+    /* ---------- recorridos por partes: es una secuencia, por eso van numerados */
+    .partes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: parte; }
+    @media (min-width: 760px) { .partes { grid-template-columns: 1fr 1fr; gap: 22px; } }
+    .parte { counter-increment: parte; background: var(--chapa-2); border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+    .parte button { all: unset; display: block; width: 100%; cursor: pointer; position: relative; }
+    .parte button img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .parte .play { position: absolute; left: 14px; bottom: 14px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgba(13,13,14,.78); border: 1.5px solid rgba(246,178,74,.8); }
+    .parte .play svg { width: 18px; height: 18px; margin-left: 3px; fill: var(--luz); }
+    .parte video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .parte .txt { padding: 14px 18px 18px; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; }
+    .parte .txt::before { content: counter(parte); grid-row: span 3; font: 900 40px/1 var(--cartel); color: var(--madera); }
+    .parte h3 { margin: 0; font: 600 19px/1.3 var(--sans); }
+    .parte p { margin: 0; color: var(--gris); font-size: 15px; }
+    .parte p.dur { grid-column: 2; margin-top: 4px; font-size: 14px; color: var(--madera); }
+
+    /* ---------- imágenes */
+    .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+    .galeria a { position: relative; display: block; border-radius: 8px; overflow: hidden; }
+    .galeria img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s ease; }
+    .galeria a:hover img { transform: scale(1.03); }
+    .galeria span { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 9px; font-size: 14px; background: linear-gradient(transparent, rgba(13,13,14,.85)); }
+
+    /* ---------- planos */
+    .planos { display: grid; gap: 18px; }
+    @media (min-width: 760px) { .planos { grid-template-columns: repeat(3, 1fr); } }
+    .plano { background: var(--chapa-2); border: 1px solid var(--borde); border-radius: 10px; padding: 12px; }
+    .plano img { width: 100%; height: auto; border-radius: 6px; background: #101012; }
+    .plano h3 { margin: 12px 4px 2px; font: 600 18px/1.3 var(--sans); }
+    .plano p { margin: 0 4px; color: var(--gris); font-size: 15px; }
+    .descarga { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- qué lleva el proyecto */
+    .lleva { display: grid; gap: 0 36px; }
+    @media (min-width: 760px) { .lleva { grid-template-columns: 1fr 1fr; } }
+    .lleva dl { margin: 0; }
+    .lleva div { padding: 14px 0; border-top: 1px solid var(--borde); }
+    .lleva dt { font-weight: 600; }
+    .lleva dd { margin: 2px 0 0; color: var(--gris); }
+
+    /* ---------- 3D */
+    .tresd { background: linear-gradient(135deg, #1f1712, #141416 60%); border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+    .tresd .wrap { display: grid; gap: 28px; align-items: center; }
+    @media (min-width: 860px) { .tresd .wrap { grid-template-columns: 1.1fr 1fr; } }
+    .tresd img { width: 100%; height: auto; border-radius: 10px; }
+    .tresd ul { margin: 0 0 24px; padding-left: 20px; color: var(--gris); }
+
+    footer { padding: 40px 0 56px; color: var(--gris); font-size: 15px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+    .nota { font-size: 14px; color: var(--gris); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="img/portada.jpg" alt="El frente del local M&amp;L de noche: cartel encendido, guirnaldas sobre las mesitas y la pared de bebidas iluminada." fetchpriority="high">
+    <div class="wrap">
+      <div class="cartel" aria-hidden="true"><b>M&amp;L</b><span>Bebidas · Kiosco · Fiambrería</span></div>
+      <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">M&amp;L — distribuidora de bebidas, kiosco y fiambrería</h1>
+      <p class="lead">Así puede quedar el negocio: el local, la casa y el fondo, en video, en imágenes, en planos y en 3D.</p>
+      <div class="acciones">
+        <a class="btn luz" href="#recorrido"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>Ver el recorrido</a>
+        <a class="btn linea" href="3d/">Recorrerlo en 3D</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="recorrido" class="principal">
+      <div class="wrap">
+        <h2>El recorrido completo</h2>
+        <p class="bajada">De la vereda al fondo: cómo está hoy, el local terminado, la casa, la pileta y los departamentos.</p>
+        <video controls playsinline preload="metadata" poster="img/poster-completo.jpg" src="videos/ml-recorrido-completo.mp4"></video>
+        <div class="meta"><span>2 min 52 s · 1280 × 720</span><a href="videos/ml-recorrido-completo.mp4" download>Descargar el video</a></div>
+      </div>
+    </section>
+
+    <section id="partes">
+      <div class="wrap">
+        <h2>Por partes</h2>
+        <p class="bajada">El mismo recorrido, cortado por sector, para mirar con calma cada parte.</p>
+        <ol class="partes">
+          <li class="parte">
+            <button type="button" data-src="videos/parte-1.mp4" aria-label="Reproducir la parte 1: El frente y el local">
+              <img src="img/partes/parte-1.jpg" alt="" loading="lazy" width="1280" height="720">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="txt"><h3>El frente y el local</h3><p>La cuadra, cómo está hoy, el antes y después, la terraza, el salón de ventas y la caja.</p><p class="dur">53 s</p></div>
+          </li>
+          <li class="parte">
+            <button type="button" data-src="videos/parte-2.mp4" aria-label="Reproducir la parte 2: Fiambrería, cocina y hielo">
+              <img src="img/partes/parte-2.jpg" alt="" loading="lazy" width="1280" height="720">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="txt"><h3>Fiambrería, cocina y hielo</h3><p>La fiambrería al corte, la cocina con pasaplatos y la sala de hielo.</p><p class="dur">16 s</p></div>
+          </li>
+          <li class="parte">
+            <button type="button" data-src="videos/parte-3.mp4" aria-label="Reproducir la parte 3: Cochera, taller y la casa">
+              <img src="img/partes/parte-3.jpg" alt="" loading="lazy" width="1280" height="720">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="txt"><h3>Cochera, taller y la casa</h3><p>La Kangoo en la cochera, el taller, el living del pasillo y la casa por dentro.</p><p class="dur">21 s</p></div>
+          </li>
+          <li class="parte">
+            <button type="button" data-src="videos/parte-4.mp4" aria-label="Reproducir la parte 4: Patio, sótano, casita y quincho">
+              <img src="img/partes/parte-4.jpg" alt="" loading="lazy" width="1280" height="720">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="txt"><h3>Patio, sótano, casita y quincho</h3><p>El patio, la bajada a la bodega, la casita del fondo y el quincho con parrilla.</p><p class="dur">22 s</p></div>
+          </li>
+          <li class="parte">
+            <button type="button" data-src="videos/parte-5.mp4" aria-label="Reproducir la parte 5: Pileta, hamacas y departamentos">
+              <img src="img/partes/parte-5.jpg" alt="" loading="lazy" width="1280" height="720">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="txt"><h3>Pileta, hamacas y departamentos</h3><p>Etapa 2: la pileta con cascada, las hamacas bajo el nogal, el dúplex y el departamento de arriba.</p><p class="dur">28 s</p></div>
+          </li>
+          <li class="parte">
+            <button type="button" data-src="videos/parte-6.mp4" aria-label="Reproducir la parte 6: Vuelta en dron y de noche">
+              <img src="img/partes/parte-6.jpg" alt="" loading="lazy" width="1280" height="720">
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+            <div class="txt"><h3>Vuelta en dron y de noche</h3><p>La propiedad desde el aire, el frente y el fondo de noche, y la planta completa desde arriba.</p><p class="dur">32 s</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="imagenes">
+      <div class="wrap">
+        <h2>Imágenes</h2>
+        <p class="bajada">Tocá cualquiera para verla grande.</p>
+        <div class="galeria">
+          <a href="img/galeria/01-el-frente.jpg"><img src="img/galeria/01-el-frente-chico.jpg" alt="El frente terminado: chapa negra, cartel iluminado y mesitas bajo techo." loading="lazy" width="800" height="450"><span>El frente terminado: chapa negra, cartel iluminado y mesitas bajo techo.</span></a>
+          <a href="img/galeria/02-de-noche.jpg"><img src="img/galeria/02-de-noche-chico.jpg" alt="De noche: el cartel, las guirnaldas y la pared de bebidas encendidos." loading="lazy" width="800" height="450"><span>De noche: el cartel, las guirnaldas y la pared de bebidas encendidos.</span></a>
+          <a href="img/galeria/03-desde-la-calle.jpg"><img src="img/galeria/03-desde-la-calle-chico.jpg" alt="Lo que ve el que pasa en auto por la cuadra." loading="lazy" width="800" height="450"><span>Lo que ve el que pasa en auto por la cuadra.</span></a>
+          <a href="img/galeria/04-la-terraza.jpg"><img src="img/galeria/04-la-terraza-chico.jpg" alt="La terraza con mesitas, barra alta y jardín vertical." loading="lazy" width="800" height="450"><span>La terraza con mesitas, barra alta y jardín vertical.</span></a>
+          <a href="img/galeria/05-pared-de-bebidas.jpg"><img src="img/galeria/05-pared-de-bebidas-chico.jpg" alt="La estantería de bebidas entre las heladeras, con fondo de chapa y luz LED." loading="lazy" width="800" height="450"><span>La estantería de bebidas entre las heladeras, con fondo de chapa y luz LED.</span></a>
+          <a href="img/galeria/06-fiambreria.jpg"><img src="img/galeria/06-fiambreria-chico.jpg" alt="La fiambrería al corte: vitrina, cortadora y balanza a la vista." loading="lazy" width="800" height="450"><span>La fiambrería al corte: vitrina, cortadora y balanza a la vista.</span></a>
+          <a href="img/galeria/07-cocina.jpg"><img src="img/galeria/07-cocina-chico.jpg" alt="La cocina con línea de cocción bajo campana y pase al salón." loading="lazy" width="800" height="450"><span>La cocina con línea de cocción bajo campana y pase al salón.</span></a>
+          <a href="img/galeria/08-taller.jpg"><img src="img/galeria/08-taller-chico.jpg" alt="El taller de lavarropas y aires, al lado de la cochera." loading="lazy" width="800" height="450"><span>El taller de lavarropas y aires, al lado de la cochera.</span></a>
+          <a href="img/galeria/09-la-casa.jpg"><img src="img/galeria/09-la-casa-chico.jpg" alt="La casa desde arriba, sin techo: cocina, piezas y baño." loading="lazy" width="800" height="450"><span>La casa desde arriba, sin techo: cocina, piezas y baño.</span></a>
+          <a href="img/galeria/10-pileta.jpg"><img src="img/galeria/10-pileta-chico.jpg" alt="La pileta con cascadita, deck y reposeras." loading="lazy" width="800" height="450"><span>La pileta con cascadita, deck y reposeras.</span></a>
+          <a href="img/galeria/11-hamacas-y-duplex.jpg"><img src="img/galeria/11-hamacas-y-duplex-chico.jpg" alt="Hamacas paraguayas bajo el nogal y, atrás, el dúplex." loading="lazy" width="800" height="450"><span>Hamacas paraguayas bajo el nogal y, atrás, el dúplex.</span></a>
+          <a href="img/galeria/12-como-esta-hoy.jpg"><img src="img/galeria/12-como-esta-hoy-chico.jpg" alt="Cómo está hoy el frente, según las fotos del relevamiento." loading="lazy" width="800" height="450"><span>Cómo está hoy el frente, según las fotos del relevamiento.</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="planos">
+      <div class="wrap">
+        <h2>Planos</h2>
+        <p class="bajada">Las medidas salen de las fotos y del relevamiento del lugar; los sectores sin fotos están marcados para verificar en obra.</p>
+        <div class="planos">
+          <figure class="plano"><a href="planos/plano-estado-actual.png"><img src="planos/plano-estado-actual-chico.jpg" alt="Plano del estado actual de la propiedad." loading="lazy"></a><h3>Cómo está hoy</h3><p>Planta baja con los ambientes existentes.</p></figure>
+          <figure class="plano"><a href="planos/plano-propuesta-planta-baja.png"><img src="planos/plano-propuesta-planta-baja-chico.jpg" alt="Plano de la propuesta en planta baja con el equipamiento numerado." loading="lazy"></a><h3>Propuesta · planta baja</h3><p>Local, cochera y taller, casa, patio, casita, pileta y dúplex.</p></figure>
+          <figure class="plano"><a href="planos/plano-propuesta-planta-alta.png"><img src="planos/plano-propuesta-planta-alta-chico.jpg" alt="Plano de la propuesta en planta alta: departamento sobre el negocio y dormitorios del dúplex." loading="lazy"></a><h3>Propuesta · planta alta</h3><p>Departamento sobre el negocio y planta alta del dúplex.</p></figure>
+        </div>
+        <div class="descarga">
+          <a class="btn linea" href="planos/ML-planos.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l4.1-4.1 1.4 1.4-6.5 6.5-6.5-6.5 1.4-1.4 4.1 4.1V3h2zM5 19h14v2H5z"/></svg>Bajar los planos (PDF, 7 MB)</a>
+          <a class="btn linea" href="planos/ML-proyecto.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3v11.2l4.1-4.1 1.4 1.4-6.5 6.5-6.5-6.5 1.4-1.4 4.1 4.1V3h2zM5 19h14v2H5z"/></svg>Bajar imágenes y planos (PDF, 13 MB)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="lleva">
+      <div class="wrap">
+        <h2>Qué lleva el proyecto</h2>
+        <p class="bajada">Todo parte de lo que ya existe en la propiedad; lo nuevo va por etapas.</p>
+        <div class="lleva">
+          <dl>
+            <div><dt>Frente y terraza</dt><dd>Chapa negra, cartel iluminado, mesitas bajo techo y guirnaldas.</dd></div>
+            <div><dt>Salón de ventas</dt><dd>Pared de bebidas iluminada que se ve desde la calle, heladeras a los dos lados, góndolas y la caja con el kiosco.</dd></div>
+            <div><dt>Fiambrería al corte</dt><dd>Vitrina refrigerada, cortadora y balanza a la vista, contra la pared de ladrillo.</dd></div>
+            <div><dt>Cocina y sala de hielo</dt><dd>Cocina con pasaplatos al salón; máquina de hielo, freezers y mesa de embolsado.</dd></div>
+            <div><dt>Cochera, taller y living</dt><dd>La Kangoo en la cochera, el taller de lavarropas y aires, y un living para recibir.</dd></div>
+          </dl>
+          <dl>
+            <div><dt>La casa</dt><dd>Cocina en el cuarto de piso calcáreo, dos piezas y el baño de siempre.</dd></div>
+            <div><dt>Patio, casita y bodega</dt><dd>La casita separada del fondo con dormitorio y estudio; el sótano como bodega.</dd></div>
+            <div><dt>Quincho</dt><dd>Parrilla de ladrillo, horno de barro y hamaca paraguaya.</dd></div>
+            <div><dt>Etapa 2 · pileta</dt><dd>Pileta de 7 × 3,5 m con cascadita, deck y hamacas bajo el nogal.</dd></div>
+            <div><dt>Etapa 2 · departamentos</dt><dd>Dúplex de dos dormitorios atrás del nogal y un departamento arriba del negocio.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="tresd" class="tresd">
+      <div class="wrap">
+        <img src="img/3d.jpg" alt="Vista del modelo 3D desde arriba, sin techo, con todos los ambientes." loading="lazy">
+        <div>
+          <h2>Recorrelo en 3D</h2>
+          <p class="bajada">El mismo modelo de los videos, para moverse por donde uno quiera.</p>
+          <ul>
+            <li>Girá, acercate o caminá como si estuvieras adentro.</li>
+            <li>Compará cómo está hoy y cómo puede quedar.</li>
+            <li>Cambiá la hora del día y miralo de noche.</li>
+          </ul>
+          <a class="btn luz" href="3d/">Abrir el modelo 3D</a>
+          <p class="nota">Funciona mejor en una computadora. La primera vez puede tardar uno o dos minutos en cargar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Proyecto, modelo 3D y videos: Lautaro · <a href="../">ver más trabajos</a></span>
+      <span>San Vicente, Córdoba · diciembre de 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // las partes se reproducen en el lugar: la miniatura se cambia por el video al tocarla
+    document.querySelectorAll('.parte button[data-src]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const v = document.createElement('video');
+        v.src = b.dataset.src; v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = b.querySelector('img').src;
+        v.setAttribute('aria-label', b.getAttribute('aria-label'));
+        b.replaceWith(v); v.focus();
+      });
+    });
+  </script>
+</body>
+</html>
