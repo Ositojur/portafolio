@@ -19,6 +19,7 @@ propuestas\         landings extra
 assets\             estilos, script y fuentes
 media\         capturas, PDF, favicon
 videos\        clips locales
+nuro\          demo del ecosistema Nuro (club, tienda y fábrica)
 ABRIR.bat           abre el portafolio
 ABRIR-SERVICIO.bat  abre la landing de reunión
 LEEME.txt           este archivo
@@ -26,6 +27,11 @@ LEEME.txt           este archivo
 The Happy Ride es el caso central: resumen (26 s), recorrido
 (2 min 11 s), panel (35 s) y un PDF. La confirmación es por
 WhatsApp del local. Los precios dicen “a consultar” a propósito.
+
+El ecosistema Nuro es una demo con datos, precios y pagos de
+ejemplo: un club de pádel con turnero en 3D y panel, una tienda y
+un configurador 3D de camisetas. Se abre desde la web publicada,
+no con doble clic: https://ositojur.github.io/portafolio/nuro/
 
 Joyería Acacio está en joyeriaacacio.com. OS TigerLab, en
 ostigerlab.com. Aura LV no tiene enlace: el dominio no resolvió

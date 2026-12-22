@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Ecosistema Nuro · demos</title>
+    <meta name="claude:search" content="Demos navegables del ecosistema NURO (Córdoba): Nuro Sport (tienda), Nuro Fábrica (indumentaria para clubes con configurador 3D) y Nuro Pádel Club (turnero de 8 canchas en 3D). Datos, precios y pagos de ejemplo." />
+    <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%20aria-hidden%3D%22true%22%3E%3Cpath%20fill%3D%22%23fe4d04%22%20d%3D%22M8.94%20141.33A100%20100%200%200%201%20172.45%2031.07L161.88%2035.34A89.5%2089.5%200%200%200%2014.7%20127.09Z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23fe4d04%22%20d%3D%22M192.34%2061.61A100%20100%200%200%201%2030.33%20171.74L41.1%20167.38A89.5%2089.5%200%200%200%20186.34%2076.44Z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22var(--texto%2C%20%23f4f2ee)%22%20d%3D%22M59%2048.4L89%2048.4L127.92%20115.82L99.54%20127.29L74.59%2084.06L46.93%20152.51L11.08%20167Z%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23fe4d04%22%20d%3D%22M140.97%2056.3L189.97%2036.5L144.6%20148.8L111.97%20148.8L99.54%20127.29L127.92%20115.82L140.97%2083.53Z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" />
+    <link rel="preload" href="./_marca/saira-italica.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+/* ==========================================================================
+   NURO · tokens de diseño compartidos por los tres sitios
+   (Nuro Sport · tienda, Nuro Fábrica · indumentaria para clubes, Nuro Pádel Club · turnero)
+
+   La marca sale del logo de Nuro Sport: N blanca cuya pata derecha se vuelve una flecha naranja,
+   dentro de un aro naranja abierto, todo sobre negro; "NURO" blanco expandido e itálico, "SPORT" naranja.
+   Regla de color: grafito (nunca #000) + hueso (blanco cálido) + UN acento, el naranja Nuro.
+   El naranja es acción, selección y energía. No se usa para rellenar.
+   Detalle y reglas: cerebro/40 Diseño/Sistema visual Nuro.md
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Grafito (fondos oscuros: neutros con un punto cálido, nunca #000) ── */
+  --grafito-950: #08090a;
+  --grafito-900: #0e0f11; /* fondo base */
+  --grafito-850: #131417;
+  --grafito-800: #18191d; /* superficies */
+  --grafito-700: #202227; /* elevado / hover */
+  --grafito-600: #2b2e34;
+  --grafito-500: #3b3f46;
+
+  /* ── Hueso (secciones claras: papel cálido, como el algodón crudo) ── */
+  --hueso-50: #fbfaf8;
+  --hueso-100: #f4f2ee; /* fondo claro base */
+  --hueso-200: #e9e6e0;
+  --hueso-300: #d8d3ca;
+
+  /* ── Texto ── */
+  --tiza: #f4f2ee; /* principal sobre grafito */
+  --tiza-2: #bdb8b0; /* secundario sobre grafito */
+  --niebla: #8e8a83; /* terciario sobre grafito (AA para texto ≥ 14 px sobre grafito-900) */
+  --tinta: #0e0f11; /* principal sobre hueso */
+  --tinta-2: #45433f; /* secundario sobre hueso */
+  --tinta-3: #6a6761; /* terciario sobre hueso */
+
+  /* ── El acento: naranja Nuro ── */
+  --naranja: #fe4d04;
+  --naranja-hover: #ff6a2b;
+  --naranja-press: #e14402;
+  --naranja-ink: #0e0f11; /* texto sobre naranja: 5,6:1 (el blanco no llega a AA en texto chico) */
+  --naranja-texto: #ff6a2b; /* naranja para texto chico sobre grafito */
+  --naranja-sobre-claro: #b83700; /* naranja para texto sobre hueso (AA también sobre hueso-200 y naranja-soft; antes #c23a00 daba 4,3:1) */
+  --naranja-soft: rgba(254, 77, 4, 0.14);
+  --naranja-glow: rgba(254, 77, 4, 0.38);
+
+  /* ── Estados (semánticos, no decorativos; siempre acompañados de texto o ícono) ── */
+  --ok: #2fcf7f;
+  --ok-soft: rgba(47, 207, 127, 0.14);
+  --aviso: #ffc43d; /* retenida / pendiente */
+  --aviso-soft: rgba(255, 196, 61, 0.14);
+  --error: #ff4069; /* ocupada / error: rojo frambuesa, se separa del naranja */
+  --error-soft: rgba(255, 64, 105, 0.14);
+  --info: #5aa9ff;
+
+  /* ── Pádel (solo escenas 3D e ilustraciones; no son colores de interfaz) ── */
+  --cesped-azul: #1f56c4;
+  --cesped-verde: #2a7a4b;
+  --cesped-terracota: #b4553a;
+
+  /* ── Líneas: bordes de 1 px de baja opacidad ── */
+  --linea: rgba(244, 242, 238, 0.08);
+  --linea-2: rgba(244, 242, 238, 0.14);
+  --linea-3: rgba(244, 242, 238, 0.24);
+  --linea-clara: rgba(14, 15, 17, 0.08);
+  --linea-clara-2: rgba(14, 15, 17, 0.16);
+
+  /* ── Vidrio (paneles sobre escenas 3D o fotos) ── */
+  --vidrio: rgba(19, 20, 23, 0.72);
+  --vidrio-fuerte: rgba(14, 15, 17, 0.9);
+  --vidrio-blur: 18px;
+  --vidrio-brillo: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* ── Tipografía ──
+     Display: Saira variable (ejes wght y wdth, con itálica). Expandida e itálica como el logo para palabras
+     cortas; condensada para titulares largos y numerales. Texto: Geist. */
+  --font-display: 'Saira Variable', 'Saira', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display-ancho: 118%; /* expandida (logo, palabras cortas) */
+  --display-ancho-titular: 92%; /* titulares largos */
+  --display-ancho-num: 72%; /* numerales tipo marcador */
+
+  --fs-xs: 0.8125rem; /* 13 */
+  --fs-sm: 0.875rem; /* 14 */
+  --fs-base: 1rem; /* 16 */
+  --fs-md: 1.0625rem; /* 17 */
+  --fs-lg: 1.25rem; /* 20 */
+  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); /* 24 → 30 */
+  --fs-2xl: clamp(2rem, 1.4rem + 2.2vw, 3rem); /* 32 → 48 */
+  --fs-3xl: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); /* 40 → 76 */
+  --fs-hero: clamp(3rem, 1.2rem + 7vw, 7.5rem); /* 48 → 120 */
+
+  --track-display: -0.02em;
+  --track-title: -0.015em;
+  --track-ui: -0.006em;
+  --track-mayus: 0.14em; /* etiquetas en mayúsculas, como "S P O R T" */
+  --lh-display: 0.94;
+  --lh-title: 1.08;
+  --lh-body: 1.6;
+
+  /* ── Espacio (base 4) ── */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --s-32: 128px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 1280px;
+
+  /* ── Radios por jerarquía ── */
+  --r-xs: 6px; /* chips, inputs chicos */
+  --r-sm: 10px; /* botones, campos */
+  --r-md: 16px; /* tarjetas, paneles */
+  --r-lg: 24px; /* hojas, diálogos, cajas de producto */
+  --r-pill: 999px;
+
+  /* ── Sombras: en oscuro mandan los bordes; la sombra solo separa lo que flota ── */
+  --sombra-flota: 0 24px 60px -24px rgba(4, 5, 6, 0.65), 0 2px 8px -2px rgba(4, 5, 6, 0.35);
+  --sombra-hoja: 0 -24px 80px -20px rgba(4, 5, 6, 0.7);
+  --sombra-clara: 0 1px 0 rgba(14, 15, 17, 0.04), 0 12px 32px -16px rgba(14, 15, 17, 0.2);
+  --sombra-naranja: 0 12px 40px -12px var(--naranja-glow);
+
+  /* ── Movimiento ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* entradas: llega rápido y asienta */
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1); /* cambios de escena */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* salidas: breves */
+  --ease-spring: cubic-bezier(0.3, 1.24, 0.5, 1); /* reemplazado por linear() abajo */
+  --dur-1: 120ms; /* presión */
+  --dur-2: 200ms; /* hover, foco */
+  --dur-3: 320ms; /* paneles, pasos */
+  --dur-4: 560ms; /* secciones */
+  --dur-5: 900ms; /* momentos (hero, confirmación) */
+
+  /* ── Capas ── */
+  --z-escena: 0;
+  --z-ui: 10;
+  --z-dock: 30;
+  --z-header: 40;
+  --z-hoja: 60;
+  --z-toast: 80;
+  --z-preloader: 100;
+
+  --header-h: 64px;
+  --ecosistema-h: 32px;
+  --focus-ring: 0 0 0 2px var(--grafito-900), 0 0 0 4px var(--naranja);
+
+  /* ── Semántica de interfaz (la leen los componentes de @nuro/ui; .tema-claro la da vuelta) ──
+     Así un mismo <Boton> o <CampoTexto> se ve bien sobre grafito y sobre hueso sin props extra. */
+  --fondo: var(--grafito-900);
+  --superficie: var(--grafito-800); /* tarjetas, campos, hojas */
+  --superficie-2: var(--grafito-700); /* hover / elevado */
+  --superficie-3: var(--grafito-600); /* apretado / pistas */
+  --texto: var(--tiza);
+  --texto-2: var(--tiza-2);
+  --texto-3: var(--niebla);
+  --borde-campo: #6a6e76; /* borde de campos y controles: 3:1 contra el fondo (SC 1.4.11) */
+  --foco-color: var(--naranja); /* anillo de foco de los componentes (outline: no lo corta el clip-path) */
+  --foco-ancho: 2px;
+  --foco-separacion: 2px;
+  --velo: rgba(8, 9, 10, 0.64); /* fondo detrás de hojas y diálogos */
+  --info-soft: rgba(90, 169, 255, 0.14);
+  /* estados como TEXTO (sobre grafito los de base ya llegan; sobre hueso se oscurecen, ver .tema-claro) */
+  --ok-texto: var(--ok);
+  --aviso-texto: var(--aviso);
+  --error-texto: #ff5a7d; /* un punto más claro que --error: llega a AA también sobre error-soft */
+  --info-texto: var(--info);
+  /* corte diagonal de la marca: misma inclinación que la flecha del isotipo (≈ 22°) */
+  --corte: 0.9em;
+  --angulo-marca: 22deg;
+
+  /* Alias de la paleta vieja del turnero (para que compile mientras se migra; no usar en código nuevo) */
+  --noche-950: var(--grafito-950);
+  --noche-900: var(--grafito-900);
+  --noche-850: var(--grafito-850);
+  --noche-800: var(--grafito-800);
+  --noche-700: var(--grafito-700);
+  --noche-600: var(--grafito-600);
+  --cristal-50: var(--hueso-50);
+  --cristal-100: var(--hueso-100);
+  --cristal-200: var(--hueso-200);
+  --cristal-300: var(--hueso-300);
+  --pelota: var(--naranja);
+  --pelota-hover: var(--naranja-hover);
+  --pelota-press: var(--naranja-press);
+  --pelota-ink: var(--naranja-ink);
+  --pelota-glow: var(--naranja-glow);
+  --pelota-soft: var(--naranja-soft);
+  --ocupada: var(--error);
+  --ocupada-soft: var(--error-soft);
+  --retenida: var(--aviso);
+  --retenida-soft: var(--aviso-soft);
+  --bloqueada: var(--niebla);
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    /* resorte: llega, se pasa apenas (~4 %) y asienta */
+    --ease-spring: linear(0, 0.013 1.1%, 0.052 2.3%, 0.205 5%, 0.722 13.2%, 0.906 17.2%, 0.988 20.4%, 1.032 23.6%, 1.046 26.8%, 1.045 30.2%, 1.012 41%, 1.001 49%, 0.997 58%, 1);
+  }
+}
+
+/* Secciones claras: los mismos componentes leen estas variables */
+.tema-claro {
+  color-scheme: light;
+  --linea: var(--linea-clara);
+  --linea-2: var(--linea-clara-2);
+  --linea-3: rgba(14, 15, 17, 0.26);
+  --naranja-texto: var(--naranja-sobre-claro);
+  --focus-ring: 0 0 0 2px var(--hueso-100), 0 0 0 4px var(--tinta);
+  --fondo: var(--hueso-100);
+  --superficie: var(--hueso-50);
+  --superficie-2: var(--hueso-200);
+  --superficie-3: var(--hueso-300);
+  --texto: var(--tinta);
+  --texto-2: var(--tinta-2);
+  --texto-3: var(--tinta-3);
+  --borde-campo: #8a857c;
+  /* el naranja sobre hueso no llega a 3:1 como anillo: el foco pasa a tinta */
+  --foco-color: var(--tinta);
+  --velo: rgba(14, 15, 17, 0.42);
+  --ok-texto: #0f6b3c;
+  --aviso-texto: #855400;
+  --error-texto: #b0103a;
+  --info-texto: #1d5ca8;
+  --sombra-flota: 0 24px 60px -28px rgba(14, 15, 17, 0.35), 0 2px 8px -2px rgba(14, 15, 17, 0.12);
+  background: var(--hueso-100);
+  color: var(--tinta);
+}
+
+/* Bandas oscuras dentro de una página clara (p. ej. los bloques grafito de Nuro Fábrica sobre hueso):
+   devuelve la semántica de grafito. También la usan los componentes que siempre son oscuros (toasts, barra). */
+.tema-oscuro {
+  color-scheme: dark;
+  --linea: rgba(244, 242, 238, 0.08);
+  --linea-2: rgba(244, 242, 238, 0.14);
+  --linea-3: rgba(244, 242, 238, 0.24);
+  --naranja-texto: #ff6a2b;
+  --focus-ring: 0 0 0 2px var(--grafito-900), 0 0 0 4px var(--naranja);
+  --fondo: var(--grafito-900);
+  --superficie: var(--grafito-800);
+  --superficie-2: var(--grafito-700);
+  --superficie-3: var(--grafito-600);
+  --texto: var(--tiza);
+  --texto-2: var(--tiza-2);
+  --texto-3: var(--niebla);
+  --borde-campo: #6a6e76;
+  --foco-color: var(--naranja);
+  --velo: rgba(8, 9, 10, 0.64);
+  --ok-texto: var(--ok);
+  --aviso-texto: var(--aviso);
+  --error-texto: #ff5a7d;
+  --info-texto: var(--info);
+  --sombra-flota: 0 24px 60px -24px rgba(4, 5, 6, 0.65), 0 2px 8px -2px rgba(4, 5, 6, 0.35);
+  background: var(--grafito-900);
+  color: var(--tiza);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+    --dur-5: 0ms;
+  }
+}
+
+@font-face{font-family:'Saira Variable';font-style:italic;font-display:swap;font-weight:100 900;font-stretch:50% 125%;src:url(./_marca/saira-italica.woff2) format('woff2-variations');}
+@font-face{font-family:'Saira Variable';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:50% 125%;src:url(./_marca/saira.woff2) format('woff2-variations');}
+@font-face{font-family:'Geist Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(./_marca/geist.woff2) format('woff2-variations');}
+      * { box-sizing: border-box; }
+      html { background: var(--grafito-900); }
+      body { margin: 0; min-height: 100svh; display: grid; align-items: center; color: var(--tiza); font: 400 16px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; }
+      main { width: min(640px, 100% - 40px); margin: 0 auto; padding: 56px 0 40px; }
+      .iso { display: block; width: 44px; height: 44px; margin-bottom: 28px; }
+      .ojo { margin: 0 0 10px; font: italic 700 12px/1 var(--font-display); font-stretch: 125%; letter-spacing: .22em; text-transform: uppercase; color: var(--naranja-texto); }
+      h1 { margin: 0 0 14px; font: italic 800 clamp(34px, 9vw, 52px)/.98 var(--font-display); font-stretch: 125%; letter-spacing: -.02em; }
+      .intro { margin: 0 0 36px; max-width: 46ch; color: var(--tiza-2); }
+      nav { display: grid; gap: 12px; }
+      .sitio { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 20px 22px 18px; border-radius: 18px; overflow: hidden;
+        background: var(--grafito-800); border: 1px solid rgb(244 242 238 / .07); color: inherit; text-decoration: none;
+        transition: background-color .25s var(--ease-out), border-color .25s var(--ease-out), transform .25s var(--ease-out); }
+      /* la chispa: una diagonal naranja que sube desde la esquina, como la pata de la N */
+      .sitio::before { content: ''; position: absolute; left: -24px; bottom: -40px; width: 10px; height: 120px; background: var(--naranja);
+        transform: rotate(32deg) translateY(40px); opacity: 0; transition: transform .45s var(--ease-out), opacity .2s; }
+      .sitio:hover { background: var(--grafito-700); border-color: rgb(254 77 4 / .45); }
+      .sitio:hover::before { transform: rotate(32deg) translateY(0); opacity: 1; }
+      .sitio:active { transform: scale(.985); }
+      .sitio:focus-visible { outline: 2px solid var(--naranja); outline-offset: 3px; }
+      .logo { grid-column: 1 / -1; display: block; height: 40px; }
+      .logo svg { height: 40px; width: auto; display: block; }
+      .nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .bajada { color: var(--tiza-2); font-size: 15px; align-self: end; }
+      .ir { display: inline-flex; align-items: center; gap: 6px; align-self: end; color: var(--naranja-texto); font-weight: 600; font-size: 14px; }
+      .ir svg { transition: transform .25s var(--ease-out); }
+      .sitio:hover .ir svg { transform: translateX(3px); }
+      small { display: block; margin-top: 28px; color: var(--niebla); font-size: 13px; }
+      @media (prefers-reduced-motion: reduce) { .sitio, .sitio::before, .ir svg { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="iso" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#fe4d04" d="M8.94 141.33A100 100 0 0 1 172.45 31.07L161.88 35.34A89.5 89.5 0 0 0 14.7 127.09Z"></path><path fill="#fe4d04" d="M192.34 61.61A100 100 0 0 1 30.33 171.74L41.1 167.38A89.5 89.5 0 0 0 186.34 76.44Z"></path><path fill="var(--texto, #f4f2ee)" d="M59 48.4L89 48.4L127.92 115.82L99.54 127.29L74.59 84.06L46.93 152.51L11.08 167Z"></path><path fill="#fe4d04" d="M140.97 56.3L189.97 36.5L144.6 148.8L111.97 148.8L99.54 127.29L127.92 115.82L140.97 83.53Z"></path></svg></span>
+      <p class="ojo">Demo navegable</p>
+      <h1>Ecosistema Nuro</h1>
+      <p class="intro">Los sitios de la marca, cada uno con lo suyo: la tienda, la fábrica de indumentaria para clubes y el club de pádel con su turnero en 3D.</p>
+      <nav aria-label="Sitios del ecosistema">
+        <a class="sitio" href="./tienda/">
+          <span class="logo"><svg viewBox="0 0 796.8 150" role="presentation" aria-label="Nuro Sport" height="40" aria-hidden="true"><g transform="scale(0.75)"><path fill="#fe4d04" d="M8.94 141.33A100 100 0 0 1 172.45 31.07L161.88 35.34A89.5 89.5 0 0 0 14.7 127.09Z"></path><path fill="#fe4d04" d="M192.34 61.61A100 100 0 0 1 30.33 171.74L41.1 167.38A89.5 89.5 0 0 0 186.34 76.44Z"></path><path fill="var(--texto, #f4f2ee)" d="M59 48.4L89 48.4L127.92 115.82L99.54 127.29L74.59 84.06L46.93 152.51L11.08 167Z"></path><path fill="#fe4d04" d="M140.97 56.3L189.97 36.5L144.6 148.8L111.97 148.8L99.54 127.29L127.92 115.82L140.97 83.53Z"></path></g><path fill="var(--texto, #f4f2ee)" d="M0 100L0 0L28 0L102 67L102 0L130 0L130 100L102 100L28 33L28 100ZM148.5 0L176.5 0L176.5 69A7 7 0 0 0 183.5 76L246.5 76A7 7 0 0 0 253.5 69L253.5 0L281.5 0L281.5 76A24 24 0 0 1 257.5 100L172.5 100A24 24 0 0 1 148.5 76ZM302.5 100L302.5 0L408.5 0A24 24 0 0 1 432.5 24L432.5 42A28 28 0 0 1 404.5 70L438.5 100L399.5 100L365.5 70L330.5 70L330.5 100ZM330.5 24L330.5 46L397.5 46A7 7 0 0 0 404.5 39L404.5 31A7 7 0 0 0 397.5 24ZM474.5 0L559.5 0A24 24 0 0 1 583.5 24L583.5 76A24 24 0 0 1 559.5 100L474.5 100A24 24 0 0 1 450.5 76L450.5 24A24 24 0 0 1 474.5 0ZM485.5 24A7 7 0 0 0 478.5 31L478.5 69A7 7 0 0 0 485.5 76L548.5 76A7 7 0 0 0 555.5 69L555.5 31A7 7 0 0 0 548.5 24Z" transform="translate(182 2) translate(31.34 0) skewX(-17.4)"></path><g transform="translate(321.81 122) scale(0.2600)"><path fill="#fe4d04" d="M150 0L150 23L29 23A6 6 0 0 0 23 29L23 32.5A6 6 0 0 0 29 38.5L122 38.5A28 28 0 0 1 150 66.5L150 72A28 28 0 0 1 122 100L0 100L0 77L121 77A6 6 0 0 0 127 71L127 67.5A6 6 0 0 0 121 61.5L28 61.5A28 28 0 0 1 0 33.5L0 28A28 28 0 0 1 28 0ZM280 100L280 0L395 0A28 28 0 0 1 423 28L423 33.5A28 28 0 0 1 395 61.5L303 61.5L303 100ZM303 23L303 38.5L394 38.5A6 6 0 0 0 400 32.5L400 29A6 6 0 0 0 394 23ZM581 0L682 0A28 28 0 0 1 710 28L710 72A28 28 0 0 1 682 100L581 100A28 28 0 0 1 553 72L553 28A28 28 0 0 1 581 0ZM582 23A6 6 0 0 0 576 29L576 71A6 6 0 0 0 582 77L681 77A6 6 0 0 0 687 71L687 29A6 6 0 0 0 681 23ZM840 100L840 0L953 0A28 28 0 0 1 981 28L981 33.5A28 28 0 0 1 953 61.5L985 100L954 100L922 61.5L863 61.5L863 100ZM863 23L863 38.5L952 38.5A6 6 0 0 0 958 32.5L958 29A6 6 0 0 0 952 23ZM1115 0L1258 0L1258 23L1198 23L1198 100L1175 100L1175 23L1115 23ZM-493.1153846153845 45.5L-90 45.5L-90 54.5L-493.1153846153845 54.5ZM1348 45.5L1751.1153846153845 45.5L1751.1153846153845 54.5L1348 54.5Z" transform="translate(31.34 0) skewX(-17.4)"></path></g></svg></span>
+          <span class="nombre">Nuro Sport</span>
+          <span class="bajada">Paletas, zapatillas, bolsos e indumentaria</span>
+          <span class="ir" aria-hidden="true">Entrar <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </a>
+        <a class="sitio" href="./fabrica/">
+          <span class="logo"><svg viewBox="0 0 796.8 150" role="presentation" aria-label="Nuro Fábrica" height="40" aria-hidden="true"><g transform="scale(0.75)"><path fill="#fe4d04" d="M8.94 141.33A100 100 0 0 1 172.45 31.07L161.88 35.34A89.5 89.5 0 0 0 14.7 127.09Z"></path><path fill="#fe4d04" d="M192.34 61.61A100 100 0 0 1 30.33 171.74L41.1 167.38A89.5 89.5 0 0 0 186.34 76.44Z"></path><path fill="var(--texto, #f4f2ee)" d="M59 48.4L89 48.4L127.92 115.82L99.54 127.29L74.59 84.06L46.93 152.51L11.08 167Z"></path><path fill="#fe4d04" d="M140.97 56.3L189.97 36.5L144.6 148.8L111.97 148.8L99.54 127.29L127.92 115.82L140.97 83.53Z"></path></g><path fill="var(--texto, #f4f2ee)" d="M0 100L0 0L28 0L102 67L102 0L130 0L130 100L102 100L28 33L28 100ZM148.5 0L176.5 0L176.5 69A7 7 0 0 0 183.5 76L246.5 76A7 7 0 0 0 253.5 69L253.5 0L281.5 0L281.5 76A24 24 0 0 1 257.5 100L172.5 100A24 24 0 0 1 148.5 76ZM302.5 100L302.5 0L408.5 0A24 24 0 0 1 432.5 24L432.5 42A28 28 0 0 1 404.5 70L438.5 100L399.5 100L365.5 70L330.5 70L330.5 100ZM330.5 24L330.5 46L397.5 46A7 7 0 0 0 404.5 39L404.5 31A7 7 0 0 0 397.5 24ZM474.5 0L559.5 0A24 24 0 0 1 583.5 24L583.5 76A24 24 0 0 1 559.5 100L474.5 100A24 24 0 0 1 450.5 76L450.5 24A24 24 0 0 1 474.5 0ZM485.5 24A7 7 0 0 0 478.5 31L478.5 69A7 7 0 0 0 485.5 76L548.5 76A7 7 0 0 0 555.5 69L555.5 31A7 7 0 0 0 548.5 24Z" transform="translate(182 2) translate(31.34 0) skewX(-17.4)"></path><g transform="translate(267.86 122) scale(0.2600)"><path fill="#fe4d04" d="M0 100L0 0L135 0L135 23L23 23L23 38.5L113 38.5L113 61.5L23 61.5L23 100ZM265 100L265 28A28 28 0 0 1 293 0L387 0A28 28 0 0 1 415 28L415 100L392 100L392 61.5L288 61.5L288 100ZM294 23A6 6 0 0 0 288 29L288 38.5L392 38.5L392 29A6 6 0 0 0 386 23ZM322 -12L348 -12L374 -36L348 -36ZM545 0L654 0A28 28 0 0 1 682 28L682 41.9A19.6 19.6 0 0 1 662.4 61.5L545 61.5L545 0ZM545 38.5L670.4 38.5A19.6 19.6 0 0 1 690 58.1L690 72A28 28 0 0 1 662 100L545 100L545 38.5ZM568 23L568 38.5L653 38.5A6 6 0 0 0 659 32.5L659 29A6 6 0 0 0 653 23ZM568 61.5L568 77L661 77A6 6 0 0 0 667 71L667 67.5A6 6 0 0 0 661 61.5ZM820 100L820 0L933 0A28 28 0 0 1 961 28L961 33.5A28 28 0 0 1 933 61.5L965 100L934 100L902 61.5L843 61.5L843 100ZM843 23L843 38.5L932 38.5A6 6 0 0 0 938 32.5L938 29A6 6 0 0 0 932 23ZM1095 0L1118 0L1118 100L1095 100ZM1393 0L1393 23L1277 23A6 6 0 0 0 1271 29L1271 71A6 6 0 0 0 1277 77L1393 77L1393 100L1276 100A28 28 0 0 1 1248 72L1248 28A28 28 0 0 1 1276 0ZM1523 100L1523 28A28 28 0 0 1 1551 0L1645 0A28 28 0 0 1 1673 28L1673 100L1650 100L1650 61.5L1546 61.5L1546 100ZM1552 23A6 6 0 0 0 1546 29L1546 38.5L1650 38.5L1650 29A6 6 0 0 0 1644 23ZM-285.6153846153845 45.5L-90 45.5L-90 54.5L-285.6153846153845 54.5ZM1763 45.5L1958.6153846153845 45.5L1958.6153846153845 54.5L1763 54.5Z" transform="translate(31.34 0) skewX(-17.4)"></path></g></svg></span>
+          <span class="nombre">Nuro Fábrica</span>
+          <span class="bajada">Indumentaria a medida para clubes y equipos</span>
+          <span class="ir" aria-hidden="true">Entrar <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </a>
+        <a class="sitio" href="./canchas/">
+          <span class="logo"><svg viewBox="0 0 796.8 150" role="presentation" aria-label="Nuro Pádel Club" height="40" aria-hidden="true"><g transform="scale(0.75)"><path fill="#fe4d04" d="M8.94 141.33A100 100 0 0 1 172.45 31.07L161.88 35.34A89.5 89.5 0 0 0 14.7 127.09Z"></path><path fill="#fe4d04" d="M192.34 61.61A100 100 0 0 1 30.33 171.74L41.1 167.38A89.5 89.5 0 0 0 186.34 76.44Z"></path><path fill="var(--texto, #f4f2ee)" d="M59 48.4L89 48.4L127.92 115.82L99.54 127.29L74.59 84.06L46.93 152.51L11.08 167Z"></path><path fill="#fe4d04" d="M140.97 56.3L189.97 36.5L144.6 148.8L111.97 148.8L99.54 127.29L127.92 115.82L140.97 83.53Z"></path></g><path fill="var(--texto, #f4f2ee)" d="M0 100L0 0L28 0L102 67L102 0L130 0L130 100L102 100L28 33L28 100ZM148.5 0L176.5 0L176.5 69A7 7 0 0 0 183.5 76L246.5 76A7 7 0 0 0 253.5 69L253.5 0L281.5 0L281.5 76A24 24 0 0 1 257.5 100L172.5 100A24 24 0 0 1 148.5 76ZM302.5 100L302.5 0L408.5 0A24 24 0 0 1 432.5 24L432.5 42A28 28 0 0 1 404.5 70L438.5 100L399.5 100L365.5 70L330.5 70L330.5 100ZM330.5 24L330.5 46L397.5 46A7 7 0 0 0 404.5 39L404.5 31A7 7 0 0 0 397.5 24ZM474.5 0L559.5 0A24 24 0 0 1 583.5 24L583.5 76A24 24 0 0 1 559.5 100L474.5 100A24 24 0 0 1 450.5 76L450.5 24A24 24 0 0 1 474.5 0ZM485.5 24A7 7 0 0 0 478.5 31L478.5 69A7 7 0 0 0 485.5 76L548.5 76A7 7 0 0 0 555.5 69L555.5 31A7 7 0 0 0 548.5 24Z" transform="translate(182 2) translate(31.34 0) skewX(-17.4)"></path><g transform="translate(255.61 122) scale(0.2472)"><path fill="#fe4d04" d="M0 100L0 0L115 0A28 28 0 0 1 143 28L143 33.5A28 28 0 0 1 115 61.5L23 61.5L23 100ZM23 23L23 38.5L114 38.5A6 6 0 0 0 120 32.5L120 29A6 6 0 0 0 114 23ZM203 100L203 28A28 28 0 0 1 231 0L325 0A28 28 0 0 1 353 28L353 100L330 100L330 61.5L226 61.5L226 100ZM232 23A6 6 0 0 0 226 29L226 38.5L330 38.5L330 29A6 6 0 0 0 324 23ZM260 -12L286 -12L312 -36L286 -36ZM413 0L537 0A28 28 0 0 1 565 28L565 72A28 28 0 0 1 537 100L413 100L413 0ZM436 23L436 77L536 77A6 6 0 0 0 542 71L542 29A6 6 0 0 0 536 23ZM625 0L760 0L760 23L648 23L648 38.5L743 38.5L743 61.5L648 61.5L648 77L760 77L760 100L625 100ZM820 0L843 0L843 77L950 77L950 100L820 100ZM1255 0L1255 23L1139 23A6 6 0 0 0 1133 29L1133 71A6 6 0 0 0 1139 77L1255 77L1255 100L1138 100A28 28 0 0 1 1110 72L1110 28A28 28 0 0 1 1138 0ZM1315 0L1338 0L1338 77L1445 77L1445 100L1315 100ZM1505 0L1528 0L1528 71A6 6 0 0 0 1534 77L1626 77A6 6 0 0 0 1632 71L1632 0L1655 0L1655 72A28 28 0 0 1 1627 100L1533 100A28 28 0 0 1 1505 72ZM1715 0L1824 0A28 28 0 0 1 1852 28L1852 41.9A19.6 19.6 0 0 1 1832.4 61.5L1715 61.5L1715 0ZM1715 38.5L1840.4 38.5A19.6 19.6 0 0 1 1860 58.1L1860 72A28 28 0 0 1 1832 100L1715 100L1715 38.5ZM1738 23L1738 38.5L1823 38.5A6 6 0 0 0 1829 32.5L1829 29A6 6 0 0 0 1823 23ZM1738 61.5L1738 77L1831 77A6 6 0 0 0 1837 71L1837 67.5A6 6 0 0 0 1831 61.5ZM-250 45.5L-90 45.5L-90 54.5L-250 54.5ZM1950 45.5L2110 45.5L2110 54.5L1950 54.5Z" transform="translate(31.34 0) skewX(-17.4)"></path></g></svg></span>
+          <span class="nombre">Nuro Pádel Club</span>
+          <span class="bajada">8 canchas iluminadas · reservá online</span>
+          <span class="ir" aria-hidden="true">Entrar <svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </a>
+      </nav>
+      <small>Demo: datos, precios y pagos de ejemplo. No se cobra nada ni se manda ningún mensaje.</small>
+    </main>
+  </body>
+</html>

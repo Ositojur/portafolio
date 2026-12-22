@@ -618,7 +618,7 @@
       </div>
     </section>
 
-    <!-- 6 · WORK (all 17, Happy Ride first) -->
+    <!-- 6 · WORK (all 18, Happy Ride first) -->
     <section class="scene scene--trabajos" id="trabajos" data-scene="trabajos" aria-labelledby="trabajos-title">
       <div class="scene-inner">
         <header class="scene-head">
@@ -689,11 +689,41 @@
             </article>
           </li>
 
+          <li class="work-item" id="trabajo-nuro" data-name="Nuro ecosystem" data-cat="Proposal and demo: 3D court booking, store and kit factory" data-stack="React, Vite, TypeScript, three.js (React Three Fiber), Express, Socket.IO, SQLite" data-thumb="../media/nuro-presentacion.webp" data-kind="sistema tienda propuesta">
+            <article class="work-entry" aria-labelledby="w-nuro">
+              <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/nuro-presentacion.webp" alt="Nuro Pádel Club walkthrough page: a Spanish headline, “the courts book themselves”, over the 3D club at night." width="1440" height="900" loading="lazy" decoding="async" /></figure>
+              <div class="work-text">
+                <p class="work-n" aria-hidden="true">03</p>
+                <h3 id="w-nuro">Nuro ecosystem</h3>
+                <p class="work-cat">Proposal and demo · padel club, store and kit factory</p>
+                <p class="work-what">Three websites under one brand: a club with its 8 courts in 3D and live bookings, a padel store, and a 3D jersey designer for clubs. It's a proposal: the demo uses sample data, prices and payments.</p>
+                <p class="work-stack">React, TypeScript and three.js, with an Express, Socket.IO and SQLite API</p>
+                <p class="work-links"><a href="../nuro/canchas/" target="_blank" rel="noopener">Padel Club</a> <a href="../nuro/tienda/" target="_blank" rel="noopener">Store</a> <a href="../nuro/fabrica/" target="_blank" rel="noopener">Kit factory</a></p>
+                <button type="button" class="btn btn-sm" data-open>See screenshots</button>
+              </div>
+              <template>
+                <p>A booking system for a club with 8 courts. The home page shows the club in 3D at night: busy courts have people playing, and the free ones change with the time slot you pick. To book, you pick the court and the players, can add drinks from the kiosk, and pay through a sample checkout. At the end you see a preview of the WhatsApp confirmation.</p>
+                <p>The club gets its own dashboard: the day, bookings, prices, the kiosk, staff and customers. Each new booking shows up right away, with no page reload.</p>
+                <p>Under the same brand there's a padel store with a catalog, cart and checkout, and a kit factory for clubs where you design the jersey in 3D and build the order by size and quantity.</p>
+                <p>What's published here is the static version: the API and the real-time updates run in the browser. In the server version, the API calculates the price and doesn't accept the one the browser sends.</p>
+                <p>Everything is sample content: data, prices and payments. No payment is real, and the WhatsApp message is a preview. The sites and the video captions are in Spanish.</p>
+                <p class="links"><a href="../nuro/canchas/" target="_blank" rel="noopener">Nuro Pádel Club</a><a href="../nuro/canchas/#presentacion" target="_blank" rel="noopener">System walkthrough (in Spanish)</a><a href="../nuro/canchas/#panel" target="_blank" rel="noopener">Club dashboard</a><a href="../nuro/tienda/" target="_blank" rel="noopener">Nuro Sport</a><a href="../nuro/fabrica/" target="_blank" rel="noopener">Nuro Fábrica</a><a href="../videos/12-nuro-club-3d.mp4" target="_blank" rel="noopener">Video: the 3D club</a><a href="../videos/13-nuro-reserva-celular.mp4" target="_blank" rel="noopener">Video: booking from a phone</a><a href="../videos/14-nuro-panel-en-vivo.mp4" target="_blank" rel="noopener">Video: the dashboard, live</a></p>
+                <video data-video src="../videos/12-nuro-club-3d.mp4" poster="../media/nuro-video-club.webp" data-src-movil="../videos/13-nuro-reserva-celular.mp4" data-poster-movil="../media/nuro-video-reserva.webp"></video>
+                <img data-shot data-caption="3D club" src="../media/nuro-club.webp" alt="The club home page: the 8 courts in 3D at night, with the free time slots below." />
+                <img data-shot data-caption="Booking" src="../media/nuro-reserva.webp" alt="A player's booking on a phone, step by step, starting with the day and time." />
+                <img data-shot data-caption="Dashboard" src="../media/nuro-panel.webp" alt="The club dashboard on a phone: the day's income, occupancy and bookings, with sample data." />
+                <img data-shot data-caption="Walkthrough" src="../media/nuro-presentacion.webp" alt="The system walkthrough for the club owner, on a computer." />
+                <img data-shot data-caption="Store" src="../media/nuro-tienda.webp" alt="Nuro Sport store home page with a 3D padel racket." />
+                <img data-shot data-caption="Kit factory" src="../media/nuro-fabrica.webp" alt="Nuro Fábrica with a 3D jersey to customize." />
+              </template>
+            </article>
+          </li>
+
           <li class="work-item" id="trabajo-time2trip" data-name="Time2Trip" data-cat="Tours and transfers in the Riviera Maya" data-stack="PHP, MySQL, JavaScript, Stripe" data-thumb="../media/time2trip.webp" data-kind="sitio tienda sistema">
             <article class="work-entry" aria-labelledby="w-time2trip">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/time2trip.webp" alt="Time2Trip home page with an experience search over a photo of the Tulum coast." width="1440" height="900" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">03</p>
+                <p class="work-n" aria-hidden="true">04</p>
                 <h3 id="w-time2trip">Time2Trip</h3>
                 <p class="work-cat">Travel · website, bookings and dashboard</p>
                 <p class="work-what">Tours, transfers and private boats in Tulum and the Riviera Maya. A website in Spanish, English and French with quotes, a cart and Stripe payments, plus a dashboard for leads, bookings, payments and drivers.</p>
@@ -714,7 +744,7 @@
             <article class="work-entry" aria-labelledby="w-joyeria">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/joyeria-home.jpg" alt="Joyería Acacio home page." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">04</p>
+                <p class="work-n" aria-hidden="true">05</p>
                 <h3 id="w-joyeria">Joyería Acacio</h3>
                 <p class="work-cat">Store and point of sale</p>
                 <p class="work-what">A jewelry storefront with inquiries per piece and a sales dashboard for the shop.</p>
@@ -746,7 +776,7 @@
                 </svg>
               </figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">05</p>
+                <p class="work-n" aria-hidden="true">06</p>
                 <h3 id="w-nextscene">NextScene</h3>
                 <p class="work-cat">Real-time platform</p>
                 <p class="work-what">A live drama where the audience votes and decides the next episode.</p>
@@ -764,7 +794,7 @@
             <article class="work-entry" aria-labelledby="w-agrostock">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/agrostock-home.jpg" alt="AgroStock catalog with products sold by the liter." width="1440" height="900" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">06</p>
+                <p class="work-n" aria-hidden="true">07</p>
                 <h3 id="w-agrostock">Grupo Stelle, AgroStock</h3>
                 <p class="work-cat">Inventory management</p>
                 <p class="work-what">Agrochemical orders by the liter and a private dashboard for stock, sales and orders.</p>
@@ -784,7 +814,7 @@
             <article class="work-entry" aria-labelledby="w-aura">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/opt/aura-tienda-detalle.webp" alt="Grid of AuraLV Store clothing." width="1280" height="764" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">07</p>
+                <p class="work-n" aria-hidden="true">08</p>
                 <h3 id="w-aura">AuraLV Store</h3>
                 <p class="work-cat">Apparel</p>
                 <p class="work-what">A catalog by category, a cart and a dashboard with sales figures.</p>
@@ -803,7 +833,7 @@
             <article class="work-entry" aria-labelledby="w-smartgps">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/opt/smartgps-home-1280.webp" alt="SmartGPS home page." width="1280" height="800" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">08</p>
+                <p class="work-n" aria-hidden="true">09</p>
                 <h3 id="w-smartgps">SmartGPS</h3>
                 <p class="work-cat">GPS tracking</p>
                 <p class="work-what">A device catalog with cart, distributors and inquiries on WhatsApp.</p>
@@ -824,7 +854,7 @@
             <article class="work-entry" aria-labelledby="w-dar">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/dar-home.jpg" alt="Dar Automotores home page." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">09</p>
+                <p class="work-n" aria-hidden="true">10</p>
                 <h3 id="w-dar">Dar Automotores</h3>
                 <p class="work-cat">Car dealership</p>
                 <p class="work-what">New and used inventory with filters, a page per car and financing.</p>
@@ -844,7 +874,7 @@
             <article class="work-entry" aria-labelledby="w-absa">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/abs-home.jpg" alt="AbSA Perfumes home page." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">10</p>
+                <p class="work-n" aria-hidden="true">11</p>
                 <h3 id="w-absa">AbSA Perfumes</h3>
                 <p class="work-cat">Perfumery</p>
                 <p class="work-what">Imported, local and Arabic fragrances with a cart and installments.</p>
@@ -864,7 +894,7 @@
             <article class="work-entry" aria-labelledby="w-alimentos">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/alimentos-home.jpg" alt="Alimentos en Regla home page." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">11</p>
+                <p class="work-n" aria-hidden="true">12</p>
                 <h3 id="w-alimentos">Alimentos en Regla</h3>
                 <p class="work-cat">Consulting</p>
                 <p class="work-what">Argentina’s food registrations, RNE for food businesses and RNPA for each product, plus labeling, explained clearly, with a guided inquiry.</p>
@@ -883,7 +913,7 @@
             <article class="work-entry" aria-labelledby="w-ostiger">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/ostiger-home.jpg" alt="OS TigerLab home page." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">12</p>
+                <p class="work-n" aria-hidden="true">13</p>
                 <h3 id="w-ostiger">OS TigerLab</h3>
                 <p class="work-cat">Cybercrime training</p>
                 <p class="work-what">Modular courses, events, payments and certificate verification.</p>
@@ -904,7 +934,7 @@
             <article class="work-entry" aria-labelledby="w-selvora">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/selvora-home.jpg" alt="Selvora Deco home page." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">13</p>
+                <p class="work-n" aria-hidden="true">14</p>
                 <h3 id="w-selvora">Selvora Deco</h3>
                 <p class="work-cat">Decor</p>
                 <p class="work-what">Artificial plants organized by room, for homes, shops and offices.</p>
@@ -924,7 +954,7 @@
             <article class="work-entry" aria-labelledby="w-holistica">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/holistica-live.jpg" alt="Holística web page." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">14</p>
+                <p class="work-n" aria-hidden="true">15</p>
                 <h3 id="w-holistica">Holística</h3>
                 <p class="work-cat">Training</p>
                 <p class="work-what">Three home page designs and a dashboard so the client can edit everything herself.</p>
@@ -943,7 +973,7 @@
             <article class="work-entry" aria-labelledby="w-capri">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/capri-publico.svg" alt="Diagram of the Departamento Capri report, with no personal data." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">15</p>
+                <p class="work-n" aria-hidden="true">16</p>
                 <h3 id="w-capri">Departamento Capri</h3>
                 <p class="work-cat">Property administration</p>
                 <p class="work-what">Expenses and loans in order, with a view for each owner. The image is illustrative to protect private data.</p>
@@ -961,7 +991,7 @@
             <article class="work-entry" aria-labelledby="w-tiro">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/tiro-home.jpg" alt="Cover of the proposal for Tiro Federal Córdoba." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">16</p>
+                <p class="work-n" aria-hidden="true">17</p>
                 <h3 id="w-tiro">Tiro Federal Córdoba</h3>
                 <p class="work-cat">Sports club</p>
                 <p class="work-what">A phased proposal: club website, gun shop with catalog, and support.</p>
@@ -980,7 +1010,7 @@
             <article class="work-entry" aria-labelledby="w-ml">
               <figure class="work-media" data-work-media data-anim="mask-reveal"><img src="../media/ml-noche.jpg" alt="Night render of the M&amp;L storefront: lit sign, string lights and small tables." width="1440" height="860" loading="lazy" decoding="async" /></figure>
               <div class="work-text">
-                <p class="work-n" aria-hidden="true">17</p>
+                <p class="work-n" aria-hidden="true">18</p>
                 <h3 id="w-ml">M&amp;L</h3>
                 <p class="work-cat">Drinks distributor and deli</p>
                 <p class="work-what">A family business rebuilt in 3D from 89 site photos: the shop, the house and the backyard, with video walkthroughs, floor plans and a model you can explore.</p>

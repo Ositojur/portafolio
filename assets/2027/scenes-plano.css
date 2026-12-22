@@ -551,6 +551,13 @@ dialog#ficha::backdrop {
   max-height: 54vh;
   object-fit: contain;
 }
+/* Variante de celular de un video (data-src-movil en plano.js; hoy solo la ficha de Nuro, con su video vertical).
+   plano.js pone .is-movil únicamente en esa variante: los demás videos de las fichas siguen con el tope de 54vh.
+   Con ese tope el vertical quedaba de unos 250 px de ancho y los subtítulos no se leían; así lo limita el ancho. */
+.f-main video.is-movil {
+  max-height: 80vh;
+  max-height: 80svh;
+}
 
 .f-thumbs {
   display: flex;

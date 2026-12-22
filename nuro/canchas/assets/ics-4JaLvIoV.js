@@ -1,0 +1,4 @@
+import{o,c as t,K as D}from"./calendario-Bdz-Kdue.js";function n(e){return new Date(e).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}function a(e){return e.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}function T(e,r,E,I=Date.now()){return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Nuro Padel Club//Turnero//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",`UID:${e.code}@nuropadelclub`,`DTSTAMP:${n(I)}`,`DTSTART:${n(o(e.date,e.start))}`,`DTEND:${n(o(e.date,e.end))}`,`SUMMARY:${a(`Pádel · ${r.name} (${t.name})`)}`,`LOCATION:${a(t.address)}`,`DESCRIPTION:${a(`Código ${e.code} · ${D[r.kind]} · ${e.players} jugadores${E?`
+${E}`:""}`)}`,"BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:En una hora juegan al pádel","END:VALARM","END:VEVENT","END:VCALENDAR"].join(`\r
+`)+`\r
+`}export{T as b};

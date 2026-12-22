@@ -1,0 +1,208 @@
+{
+ "cel-cancha": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 16977,
+   "webp": 24316
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 28993,
+   "webp": 51476
+  }
+ ],
+ "cel-datos": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 16908,
+   "webp": 22626
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 29844,
+   "webp": 48282
+  }
+ ],
+ "cel-jugadores": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 17485,
+   "webp": 23560
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 31177,
+   "webp": 51894
+  }
+ ],
+ "cel-kiosco": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 15171,
+   "webp": 20780
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 25959,
+   "webp": 44344
+  }
+ ],
+ "cel-listo": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 16995,
+   "webp": 24108
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 29790,
+   "webp": 52002
+  }
+ ],
+ "cel-pago": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 17494,
+   "webp": 24096
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 32008,
+   "webp": 52762
+  }
+ ],
+ "cel-turno": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 23382,
+   "webp": 33324
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 44970,
+   "webp": 76228
+  }
+ ],
+ "cel-whatsapp": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 17858,
+   "webp": 25104
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 31441,
+   "webp": 56070
+  }
+ ],
+ "club-noche": [
+  {
+   "ancho": 800,
+   "alto": 500,
+   "avif": 22630,
+   "webp": 31954
+  },
+  {
+   "ancho": 1440,
+   "alto": 900,
+   "avif": 47488,
+   "webp": 75738
+  },
+  {
+   "ancho": 2160,
+   "alto": 1350,
+   "avif": 78479,
+   "webp": 130720
+  }
+ ],
+ "panel-cel-hoy": [
+  {
+   "ancho": 390,
+   "alto": 844,
+   "avif": 13417,
+   "webp": 19324
+  },
+  {
+   "ancho": 780,
+   "alto": 1688,
+   "avif": 24691,
+   "webp": 42344
+  }
+ ],
+ "panel-hoy": [
+  {
+   "ancho": 960,
+   "alto": 600,
+   "avif": 23923,
+   "webp": 33624
+  },
+  {
+   "ancho": 1440,
+   "alto": 900,
+   "avif": 37728,
+   "webp": 57184
+  },
+  {
+   "ancho": 2160,
+   "alto": 1350,
+   "avif": 52712,
+   "webp": 94498
+  }
+ ],
+ "panel-kiosco": [
+  {
+   "ancho": 960,
+   "alto": 600,
+   "avif": 14521,
+   "webp": 19182
+  },
+  {
+   "ancho": 1440,
+   "alto": 900,
+   "avif": 24768,
+   "webp": 33004
+  },
+  {
+   "ancho": 2160,
+   "alto": 1350,
+   "avif": 40282,
+   "webp": 55332
+  }
+ ],
+ "panel-mensajes": [
+  {
+   "ancho": 960,
+   "alto": 600,
+   "avif": 19153,
+   "webp": 27806
+  },
+  {
+   "ancho": 1440,
+   "alto": 900,
+   "avif": 32515,
+   "webp": 49442
+  },
+  {
+   "ancho": 2160,
+   "alto": 1350,
+   "avif": 48423,
+   "webp": 86030
+  }
+ ]
+}

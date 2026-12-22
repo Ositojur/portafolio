@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Nuro Pádel Club · Reservá tu cancha de pádel en Córdoba</title>
+    <meta name="claude:search" content="Demo navegable del turnero online de Nuro Pádel Club, un club de pádel de Córdoba con 8 canchas: el club entero en 3D de noche con las canchas iluminadas, las ocupadas con jugadores animados, reserva por horario y cantidad de jugadores, pedido de gaseosas del kiosco para la cancha, pago animado y confirmación por WhatsApp. Incluye el panel del club con reservas y pedidos en vivo. Datos y pagos simulados." />
+    <meta name="description" content="Las 8 canchas de Nuro Pádel Club en 3D: mirá cuáles están libres, reservá online, pedí las bebidas a la cancha y recibí la confirmación por WhatsApp. Demo con datos y pagos de ejemplo." />
+    <meta name="theme-color" content="#0e0f11" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%230e0f11'/%3E%3Cg fill='none' stroke='%23fe4d04' stroke-width='12'%3E%3Cpath d='M184.1 66 A90 90 0 0 1 44 170'/%3E%3Cpath d='M19 138 A90 90 0 0 1 158 32'/%3E%3C/g%3E%3Cpath fill='%23f4f2ee' d='M26 160 66 56h26l34 58-25 9-21-33-21 56z'/%3E%3Cpath fill='%23fe4d04' d='m101 123 25-9 14-45-1-5 47-19-41 99h-33z'/%3E%3C/svg%3E" />
+    <meta property="og:title" content="Nuro Pádel Club · Las 8 canchas, en vivo" />
+    <meta property="og:description" content="Mirá qué canchas están libres, reservá online y pedí las bebidas a la cancha. Demo del turnero con datos de ejemplo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Nuro Pádel Club" />
+    <style>
+      /* Arranque: se ve antes de la primera línea de JS. La pelota naranja pica sobre una línea de cancha.
+         El preloader de la app (src/app/Preloader.tsx) usa ESTAS mismas clases y la misma fase del pique: el
+         relevo no se nota. Si cambiás algo acá, cambialo allá (y al revés). */
+      html,body{margin:0;background:#0e0f11}
+      /* COD-041: salida de seguridad sin JS. Si la app no llega a montar (el chunk de entrada da 404 después de un
+         deploy, o algo falla antes), a los 12 s el boot se va solo y deja de tapar la página. Es más larga que el
+         tope de 8 s del Preloader (TOPE_BOOT_LANDING_MS): cuando la app monta, el JS lo saca antes y esto no llega a
+         correr. Son dos animaciones: la opacidad corre en el compositor aunque el hilo principal esté trabado, y
+         visibility (que no se compone) cambia cuando terminó el fundido. Sin relleno hacia atrás: mientras esperan
+         no pisan la opacidad que pone el JS. El texto de respaldo de #root (diseno) aparece a los 12,2 s. */
+      #boot{position:fixed;inset:0;z-index:9999;background:#0e0f11;pointer-events:none;transition:opacity .2s ease;animation:boot-fuera .2s ease 12s forwards,boot-oculto 0s linear 12.2s forwards}
+      @keyframes boot-fuera{to{opacity:0}}
+      @keyframes boot-oculto{to{visibility:hidden}}
+      .boot-escena{position:absolute;left:50%;top:46%;width:0;height:0}
+      .boot-piso{position:absolute;left:-46px;top:62px;width:92px;height:2px;border-radius:2px;background:rgba(244,242,238,.16)}
+      .boot-sombra{position:absolute;left:-9px;top:60px;width:18px;height:5px;border-radius:50%;background:rgba(254,77,4,.28);animation:boot-sombra .45s cubic-bezier(.33,0,.67,1) infinite alternate}
+      .boot-pelota{position:absolute;left:-9px;top:44px;width:18px;height:18px;border-radius:50%;background:#fe4d04;transform-origin:50% 100%;animation:boot-pique .45s cubic-bezier(.33,0,.67,1) infinite alternate}
+      @keyframes boot-pique{0%{transform:translateY(-58px) scale(.94,1.06)}82%{transform:translateY(-4px) scale(1,1)}100%{transform:translateY(0) scale(1.18,.8)}}
+      @keyframes boot-sombra{0%{transform:scale(.45);opacity:.35}100%{transform:scale(1.15);opacity:1}}
+      @media (prefers-reduced-motion:reduce){.boot-pelota,.boot-sombra{animation:none}}
+      /* COD-041, la otra mitad: si la app no montó, a los 12,2 s (cuando el boot ya se fue) aparece este aviso. React lo
+         borra al montar (vacía #root en el primer commit), así que en una carga normal no se ve nunca. Arranca con
+         visibility:hidden y no solo transparente, para que un lector de pantalla no lo lea mientras carga. Son dos
+         animaciones, como las del boot: la opacidad por el compositor y visibility aparte. Sin JS lo apaga el noscript
+         de abajo, porque ahí recargar no arregla nada y ya está el aviso de activar JavaScript. */
+      .boot-respaldo{position:fixed;inset:0;display:grid;place-content:center;margin:0;padding:0 24px;text-align:center;text-wrap:balance;color:#f4f2ee;font:600 16px/1.4 system-ui,sans-serif;opacity:0;visibility:hidden;animation:boot-entra .2s ease 12.2s forwards,boot-visible 0s linear 12.2s forwards}
+      @keyframes boot-entra{to{opacity:1}}
+      @keyframes boot-visible{to{visibility:visible}}
+      noscript p{position:fixed;inset:auto 0 12vh;z-index:10000;margin:0;padding:0 24px;text-align:center;color:#f4f2ee;font:600 16px/1.4 system-ui,sans-serif}
+    </style>
+    <noscript><style>.boot-respaldo{display:none}</style></noscript>
+    <script type="module" crossorigin src="./assets/index-BrLUezs2.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-CzElJRXW.js">
+    <link rel="modulepreload" crossorigin href="./assets/env-CABuBDni.js">
+    <link rel="stylesheet" crossorigin href="./assets/env-C8Ypf9zi.css">
+  </head>
+  <body>
+    <div id="boot" aria-hidden="true"><div class="boot-escena"><i class="boot-piso"></i><i class="boot-sombra"></i><i class="boot-pelota"></i></div></div>
+    <noscript>
+      <p>Para ver las canchas y reservar online necesitás activar JavaScript.</p>
+    </noscript>
+    <div id="root"><p class="boot-respaldo" role="alert">No pudimos cargar el club. Recargá la página.</p></div>
+  </body>
+</html>

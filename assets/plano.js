@@ -187,7 +187,18 @@
     body.append(head, text);
 
     const items = shots.map((s) => ({ type: "img", src: s.getAttribute("src"), alt: s.alt, cap: s.dataset.caption }));
-    if (video) items.unshift({ type: "video", src: video.getAttribute("src"), poster: video.getAttribute("poster"), cap: TXT.video });
+    if (video) {
+      // data-src-movil: un video vertical para el teléfono parado, donde los subtítulos del panorámico quedan
+      // ilegibles. Se elige al abrir la ficha y se crea un solo <video>, así el teléfono no baja los dos.
+      const movil = Boolean(video.dataset.srcMovil) && matchMedia("(max-width: 599px)").matches;
+      items.unshift({
+        type: "video",
+        src: movil ? video.dataset.srcMovil : video.getAttribute("src"),
+        poster: (movil && video.dataset.posterMovil) || video.getAttribute("poster"),
+        movil,
+        cap: TXT.video
+      });
+    }
     if (items.length) {
       const main = document.createElement("div");
       main.className = "f-main";
@@ -199,7 +210,10 @@
         let el;
         if (it.type === "video") {
           el = document.createElement("video");
-          Object.assign(el, { src: it.src, poster: it.poster, controls: true, muted: true, loop: true, playsInline: true, autoplay: !reduced });
+          // preload antes que src: con movimiento reducido no hay autoplay y alcanza con bajar los metadatos
+          Object.assign(el, { preload: "metadata", src: it.src, poster: it.poster, controls: true, muted: true, loop: true, playsInline: true, autoplay: !reduced });
+          // solo la variante data-src-movil (hoy, la ficha de Nuro): los demás videos siguen con el tope de 54vh
+          if (it.movil) el.classList.add("is-movil");
         } else {
           el = document.createElement("img");
           el.src = it.src; el.alt = it.alt;
