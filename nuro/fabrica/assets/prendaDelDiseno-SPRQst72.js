@@ -1,0 +1,1 @@
+function c(r,a){switch(r.prenda){case"larga":return"camiseta-larga";case"musculosa":return"musculosa";case"chomba":return"chomba";default:return a==="padel"||a==="tenis"||a==="running"?"remera-tecnica":"camiseta-corta"}}function t(r,a,n){return a?c(a,r==="otro"?"futbol":r):n(r)}export{t as a,c as p};

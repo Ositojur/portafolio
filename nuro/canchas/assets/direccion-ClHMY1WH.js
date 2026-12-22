@@ -1,0 +1,1 @@
+import{c as o}from"./calendario-IDul_lK4.js";const t=o.address.split(",").map(i=>i.trim()).filter(Boolean),n=/\d/.test(t[0]??""),c="neighborhood"in o?o.neighborhood:void 0,s=c??(n?t[1]:t[0])??o.city,e=s===o.city?o.city:`${s}, ${o.city}`,a=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e)}`;export{s as B,e as D,a as M};

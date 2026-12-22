@@ -3,112 +3,112 @@
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 16977,
-   "webp": 24316
+   "avif": 17037,
+   "webp": 24164
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 28993,
-   "webp": 51476
+   "avif": 28465,
+   "webp": 51312
   }
  ],
  "cel-datos": [
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 16908,
-   "webp": 22626
+   "avif": 16872,
+   "webp": 22716
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 29844,
-   "webp": 48282
+   "avif": 29963,
+   "webp": 49116
   }
  ],
  "cel-jugadores": [
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 17485,
-   "webp": 23560
+   "avif": 17426,
+   "webp": 24026
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 31177,
-   "webp": 51894
+   "avif": 31309,
+   "webp": 52286
   }
  ],
  "cel-kiosco": [
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 15171,
-   "webp": 20780
+   "avif": 15188,
+   "webp": 20718
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 25959,
-   "webp": 44344
+   "avif": 25314,
+   "webp": 44712
   }
  ],
  "cel-listo": [
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 16995,
-   "webp": 24108
+   "avif": 17519,
+   "webp": 25010
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 29790,
-   "webp": 52002
+   "avif": 30990,
+   "webp": 53654
   }
  ],
  "cel-pago": [
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 17494,
-   "webp": 24096
+   "avif": 17658,
+   "webp": 24070
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 32008,
-   "webp": 52762
+   "avif": 31842,
+   "webp": 52322
   }
  ],
  "cel-turno": [
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 23382,
-   "webp": 33324
+   "avif": 23038,
+   "webp": 33062
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 44970,
-   "webp": 76228
+   "avif": 43592,
+   "webp": 73982
   }
  ],
  "cel-whatsapp": [
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 17858,
-   "webp": 25104
+   "avif": 17779,
+   "webp": 24858
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 31441,
-   "webp": 56070
+   "avif": 31151,
+   "webp": 55640
   }
  ],
  "club-noche": [
@@ -135,14 +135,14 @@
   {
    "ancho": 390,
    "alto": 844,
-   "avif": 13417,
-   "webp": 19324
+   "avif": 16281,
+   "webp": 23912
   },
   {
    "ancho": 780,
    "alto": 1688,
-   "avif": 24691,
-   "webp": 42344
+   "avif": 30130,
+   "webp": 52744
   }
  ],
  "panel-hoy": [

@@ -1,0 +1,1 @@
+import{u as o,j as e}from"./vendor-CzElJRXW.js";import{A as r}from"./avisoDemo-D2sopFSd.js";function n(){const{pathname:a}=o();return a==="/"||a.startsWith("/presentacion")?null:e.jsxs("div",{role:"region","aria-label":"Aviso de demo",className:"cinta-demo",children:[e.jsx("span",{className:"cinta-demo-marca","aria-hidden":"true"}),r]})}export{n as DemoRibbon};
